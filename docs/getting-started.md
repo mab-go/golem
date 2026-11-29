@@ -135,12 +135,15 @@ The agent maintains five persistent memory files on disk:
 |------|---------|
 | `journal.md` | Running narrative of experiences and events |
 | `goals.md` | Current objectives and priorities |
-| `world_knowledge.md` | Learned facts about the world (base locations, resources) |
-| `inventory_notes.json` | Structured inventory observations |
+| `world-knowledge.md` | Learned facts about the world (base locations, resources) |
+| `inventory-notes.json` | Structured inventory observations |
 | `social.md` | Information about other players |
 
-The agent reads all memory at the start of each agentic cycle and can update
-any file via dedicated tools (`write_journal`, `update_goals`, etc.).
+The files live in the memory directory (`--memory-dir`, default `./memory`) and
+are created on first run. The agent reads every file into its context on each
+turn -- the journal is trimmed to its most recent 80 lines, and the other files
+to their last 4 KB -- and can update any file via dedicated tools
+(`write_journal`, `update_goals`, etc.).
 
 ### Background Tasks
 
