@@ -250,7 +250,7 @@ be set as an environment variable (e.g., `--memory-dir` -> `GOLEM_MEMORY_DIR`).
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `GOLEM_SIDECAR_ADDRESS` | `localhost:50051` | Sidecar gRPC address |
-| `GOLEM_MINECRAFT_USERNAME` | `claude` | Bot username in Minecraft |
+| `GOLEM_MINECRAFT_USERNAME` | `claude` | Bot's in-game name; must match the sidecar's `MINECRAFT_USERNAME` |
 | `GOLEM_MEMORY_DIR` | `./memory` | Directory for persistent memory files |
 | `GOLEM_PERCEPTION_FORMAT` | `prose` | Perception text format (`prose` or `structured`) |
 | `GOLEM_PERCEPTION_RADIUS` | `16` | Block radius for perception |
@@ -260,6 +260,23 @@ be set as an environment variable (e.g., `--memory-dir` -> `GOLEM_MEMORY_DIR`).
 | `GOLEM_GATEKEEPER_TIMEOUT` | `5s` | Timeout for gatekeeper Haiku calls |
 | `GOLEM_TASK_TIMEOUT` | `10m` | Max duration for background Tier 2 tasks |
 | `GOLEM_MAX_TOKENS` | `4096` | Max tokens per API response |
+
+### Sidecar
+
+The sidecar is the process that joins the Minecraft server, and it reads its
+own environment rather than the agent's flags. `golem-tui` sets these for you
+from its `--mc-*` and `--sidecar-port` flags; when you run the sidecar
+yourself, set them in its environment.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `MINECRAFT_HOST` | `localhost` | Minecraft server host |
+| `MINECRAFT_PORT` | `25565` | Minecraft server port |
+| `MINECRAFT_USERNAME` | `claude` | Bot username |
+| `MINECRAFT_VERSION` | `1.21.9` | Minecraft protocol version |
+| `GOLEM_SIDECAR_PORT` | `50051` | gRPC listen port |
+| `GOLEM_VIEWER_PORT` | `3000` | Local prismarine-viewer port used by `take_screenshot` |
+| `GOLEM_PACKET_DEBUG` | unset | Set to `true` to log block-interaction packets |
 
 ------------------------------------------------------------------------
 

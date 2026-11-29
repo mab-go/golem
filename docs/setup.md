@@ -77,14 +77,17 @@ at your Minecraft server (the compose file does not include one).
 
 ### Option C: External Server
 
-If you already have a Minecraft 1.21.9 server, configure the connection:
+If you already have a Minecraft 1.21.9 server, point the sidecar at it. The
+sidecar is the process that joins the server, so the address goes in its
+environment, not the agent's:
 
 ```bash
-export GOLEM_MINECRAFT_HOST="your-server-host"
-export GOLEM_MINECRAFT_PORT="25565"
+cd sidecar
+MINECRAFT_HOST="your-server-host" MINECRAFT_PORT="25565" npm start
 ```
 
-Or pass `--minecraft-host` and `--minecraft-port` flags to the agent.
+With the TUI, which starts the sidecar for you, pass `--mc-host` and
+`--mc-port` instead.
 
 Ensure `online-mode=false` in the server's `server.properties`.
 

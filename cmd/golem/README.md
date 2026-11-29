@@ -22,10 +22,13 @@ golem test-actions [flags] # Exercise Tier 0/1 action RPCs against the sidecar
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--sidecar-address` | `localhost:50051` | gRPC address of the Mineflayer sidecar |
-| `--minecraft-host` | `localhost` | Minecraft server hostname |
-| `--minecraft-port` | `25565` | Minecraft server port |
-| `--minecraft-username` | `claude` | Bot username for offline auth |
-| `--minecraft-version` | `1.21.9` | Minecraft protocol version |
+| `--minecraft-username` | `claude` | Bot's in-game name, used to recognize its own chat; must match the sidecar's `MINECRAFT_USERNAME` |
+
+`golem serve` does not start the sidecar, so it does not choose the Minecraft
+server: the sidecar reads that from its own environment (`MINECRAFT_HOST`,
+`MINECRAFT_PORT`, `MINECRAFT_VERSION`; see the root README's Configuration
+section). The `--minecraft-host`, `--minecraft-port`, `--minecraft-version`,
+and `--minecraft-auth` flags are accepted but currently have no effect.
 
 ### Agent Tuning Flags
 
