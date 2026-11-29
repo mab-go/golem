@@ -64,7 +64,7 @@ make cyclo
 | `perception/` | Formats gRPC perception data as prose or structured text |
 | `memory/` | On-disk markdown/JSON files: journal, goals, world-knowledge, inventory-notes, social |
 | `publisher/` | Fire-and-forget event bridge to TUI |
-| `version/` | ldflags injection (Version, Commit, Date) |
+| `version/` | ldflags injection (Version, Commit, Date), falling back to Go build info |
 
 ### Sidecar
 
