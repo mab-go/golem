@@ -122,14 +122,16 @@ A creeper hissing nearby? Wake up 🫨 Wheat growing one stage taller? Sleep on 
 
 Minecraft is complex. A raw bot API offers hundreds of low-level calls, which
 is overwhelming for a language model trying to think about *what to do* rather
-than *how to do it*. Golem organizes its 41 tools into four tiers that bridge
-the gap between intent and execution:
+than *how to do it*. Golem gives Claude 41 tools. The 31 that act on or query
+the world are organized into four tiers that bridge the gap between intent and
+execution; the other 10 cover perception, memory, and escalation to deeper
+reasoning (see the [Tool Catalog](#tool-catalog)).
 
 | Tier | Abstraction | Examples |
 |------|-------------|----------|
 | 0 | Atomic Mineflayer wrappers | `move_to`, `dig_block`, `place_block` |
-| 1 | Text-adventure verbs | `navigate_to`, `craft_item`, `harvest_block` |
-| 2 | Goal-oriented streaming tasks | `gather`, `build_structure`, `farm` |
+| 1 | Text-adventure verbs | `navigate_to`, `craft_item`, `smelt_item` |
+| 2 | Goal-oriented streaming tasks | `harvest_block`, `gather`, `farm` |
 | 3 | Read-only planning queries | `survey_area`, `assess_threat`, `what_can_i_craft` |
 
 Tier 0 is the raw vocabulary. Tier 1 is where gameplay feels natural -- these
