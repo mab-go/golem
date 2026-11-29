@@ -19,6 +19,10 @@
   <em>An autonomous AI agent (powered by Claude) that plays Minecraft as a genuine co-op survival partner.</em>
 </p>
 
+> **Note:** Golem is an independent, unofficial project. NOT AN OFFICIAL
+> MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+> The Minecraft name is used only to describe the game Golem plays.
+
 ## A Minecraft Adventurer
 
 Golem is an autonomous agentic AI system that allows Claude to play Minecraft.
