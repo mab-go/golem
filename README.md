@@ -387,7 +387,7 @@ make fmt build test lint cyclo
 ### Adding a New Tool
 
 Every new tool touches 7 files across two languages. See
-[CLAUDE.md](CLAUDE.md#adding-a-new-tool) for the full checklist.
+[proto/AGENTS.md](proto/AGENTS.md#adding-a-new-tool) for the full checklist.
 
 ------------------------------------------------------------------------
 
