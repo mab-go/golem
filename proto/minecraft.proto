@@ -130,6 +130,9 @@ message GetVitalSignsResponse {
   InventoryItem main_hand = 10;
   InventoryItem off_hand = 11;
   repeated StatusEffect effects = 12;
+  // The bot's in-game name as the server knows it. Under Microsoft auth this
+  // is the account's profile name, not the configured login name.
+  string username = 13;
 }
 
 // -- GetSurroundings ---

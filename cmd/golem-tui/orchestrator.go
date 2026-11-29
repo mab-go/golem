@@ -120,7 +120,7 @@ func (o *orchestrator) Start(ctx context.Context) {
 	go metrics.StartSummaryLoop(agentCtx, o.cfg.MetricsSummaryInterval, o.log)
 
 	agentCfg := agent.Config{
-		BotUsername:            o.cfg.BotUsername,
+		BotUsername:            o.botUsername(ctx),
 		PerceptionFormat:       perceptionFormat,
 		PerceptionRadius:       int32(o.cfg.PerceptionRadius),
 		HistoryMessages:        o.cfg.HistoryMessages,
@@ -339,6 +339,20 @@ func (o *orchestrator) restartSidecar(ctx context.Context) error {
 	o.program.Send(SidecarReadyMsg{Client: o.client})
 	o.log.Info(logging.Event("sidecar.restart"), "sidecar restarted successfully")
 	return nil
+}
+
+// botUsername returns the bot's in-game name as the sidecar reports it. That
+// can differ from the configured login name (under Microsoft auth it is the
+// account's profile name), so the agent uses it to recognize its own chat.
+// Falls back to the configured name if the sidecar cannot say.
+func (o *orchestrator) botUsername(ctx context.Context) string {
+	checkCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	vitals, err := o.client.GetVitalSigns(checkCtx)
+	if err != nil || vitals.GetUsername() == "" {
+		return o.cfg.BotUsername
+	}
+	return vitals.GetUsername()
 }
 
 func waitForSidecar(ctx context.Context, address string, timeout time.Duration) (*sidecar.Client, error) {

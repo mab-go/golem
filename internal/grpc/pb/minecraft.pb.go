@@ -832,8 +832,11 @@ type GetVitalSignsResponse struct {
 	MainHand       *InventoryItem         `protobuf:"bytes,10,opt,name=main_hand,json=mainHand,proto3" json:"main_hand,omitempty"`
 	OffHand        *InventoryItem         `protobuf:"bytes,11,opt,name=off_hand,json=offHand,proto3" json:"off_hand,omitempty"`
 	Effects        []*StatusEffect        `protobuf:"bytes,12,rep,name=effects,proto3" json:"effects,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// The bot's in-game name as the server knows it. Under Microsoft auth this
+	// is the account's profile name, not the configured login name.
+	Username      string `protobuf:"bytes,13,opt,name=username,proto3" json:"username,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetVitalSignsResponse) Reset() {
@@ -948,6 +951,13 @@ func (x *GetVitalSignsResponse) GetEffects() []*StatusEffect {
 		return x.Effects
 	}
 	return nil
+}
+
+func (x *GetVitalSignsResponse) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
 }
 
 type GetSurroundingsRequest struct {
@@ -4991,7 +5001,7 @@ const file_minecraft_proto_rawDesc = "" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\x12\x18\n" +
 	"\amessage\x18\x03 \x01(\tR\amessage\"\x16\n" +
-	"\x14GetVitalSignsRequest\"\xb1\x03\n" +
+	"\x14GetVitalSignsRequest\"\xcd\x03\n" +
 	"\x15GetVitalSignsResponse\x12\x16\n" +
 	"\x06health\x18\x01 \x01(\x01R\x06health\x12\x1d\n" +
 	"\n" +
@@ -5007,7 +5017,8 @@ const file_minecraft_proto_rawDesc = "" +
 	"\tmain_hand\x18\n" +
 	" \x01(\v2\x18.minecraft.InventoryItemR\bmainHand\x123\n" +
 	"\boff_hand\x18\v \x01(\v2\x18.minecraft.InventoryItemR\aoffHand\x121\n" +
-	"\aeffects\x18\f \x03(\v2\x17.minecraft.StatusEffectR\aeffects\"Q\n" +
+	"\aeffects\x18\f \x03(\v2\x17.minecraft.StatusEffectR\aeffects\x12\x1a\n" +
+	"\busername\x18\r \x01(\tR\busername\"Q\n" +
 	"\x16GetSurroundingsRequest\x12\x16\n" +
 	"\x06radius\x18\x01 \x01(\x05R\x06radius\x12\x1f\n" +
 	"\vfull_update\x18\x02 \x01(\bR\n" +
