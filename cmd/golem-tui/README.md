@@ -55,6 +55,7 @@ All agent tuning flags from `golem serve` are also accepted
 - [`agent`](../../internal/agent/)
 - [`claude`](../../internal/claude/)
 - [`grpc`](../../internal/grpc/)
+- [`pb`](../../internal/grpc/pb/)
 - [`logging`](../../internal/logging/)
 - [`memory`](../../internal/memory/)
 - [`perception`](../../internal/perception/)

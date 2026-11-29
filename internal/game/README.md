@@ -80,8 +80,9 @@ Package game provides action handlers bridging Claude tool calls to gRPC.
 
 const DefaultToolTimeout = 60 * time.Second
 func IsLongRunning(toolName string) bool
+type Client interface{ ... }
 type Dispatcher struct{ ... }
-    func NewDispatcher(botUsername string, client *sidecar.Client, mem *memory.Manager, state State, ...) *Dispatcher
+    func NewDispatcher(botUsername string, client Client, mem *memory.Manager, state State, ...) *Dispatcher
 type Result struct{ ... }
 type State interface{ ... }
 ```

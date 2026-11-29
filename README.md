@@ -148,10 +148,10 @@ anything.
 | Package | Description | Files |
 |---------|-------------|-------|
 | [`cmd/golem`](cmd/golem/) | Package main is the main package for the golem application. | 2 |
-| [`cmd/golem-tui`](cmd/golem-tui/) | Package main is the entry point for the golem-tui binary. | 25 |
-| [`internal/agent`](internal/agent/) | Package agent implements the Perceive-Think-Act-Remember agentic loop. | 10 |
+| [`cmd/golem-tui`](cmd/golem-tui/) | Package main is the entry point for the golem-tui binary. | 26 |
+| [`internal/agent`](internal/agent/) | Package agent implements the Perceive-Think-Act-Remember agentic loop. | 11 |
 | [`internal/claude`](internal/claude/) | Package claude wraps the Anthropic SDK for Claude API communication. | 13 |
-| [`internal/game`](internal/game/) | Package game provides action handlers bridging Claude tool calls to gRPC. | 8 |
+| [`internal/game`](internal/game/) | Package game provides action handlers bridging Claude tool calls to gRPC. | 9 |
 | [`internal/grpc`](internal/grpc/) | Package grpc implements the gRPC client for the Mineflayer sidecar. | 2 |
 | [`internal/logging`](internal/logging/) | Package logging provides a logging system for the application. | 8 |
 | [`internal/memory`](internal/memory/) | Package memory manages the agent's persistent memory files on disk. | 2 |
@@ -310,11 +310,10 @@ TUI-specific flags: `--sidecar-dir`, `--sidecar-port`, `--sidecar-restart`,
 - `set_sneak`
 - `send_chat`
 
-**Tier 1 -- action verbs** (9)
+**Tier 1 -- action verbs** (8)
 
 - `navigate_to`
 - `interact_with_entity`
-- `harvest_block`
 - `open_container`
 - `withdraw_from_container`
 - `deposit_to_container`
@@ -322,8 +321,9 @@ TUI-specific flags: `--sidecar-dir`, `--sidecar-port`, `--sidecar-restart`,
 - `smelt_item`
 - `eat`
 
-**Tier 2 -- goal-oriented tasks (background)** (7)
+**Tier 2 -- goal-oriented tasks (background)** (8)
 
+- `harvest_block`
 - `gather`
 - `build_structure`
 - `process_all`

@@ -54,17 +54,20 @@ package agent // import "github.com/mab-go/golem/internal/agent"
 Package agent implements the Perceive-Think-Act-Remember agentic loop.
 
 const OperatorCommandPrefix = "/golem"
+type AIClient interface{ ... }
 type Agent struct{ ... }
     func New(ctx context.Context, cfg Config, client *sidecar.Client, ai *claude.Client, ...) *Agent
 type CancelReason int
     const CancelEmergencyStop CancelReason = iota + 1 ...
 type ChatInterceptor struct{ ... }
-    func NewChatInterceptor(client *sidecar.Client, pacing *PacingState, mem *memory.Manager, ...) *ChatInterceptor
+    func NewChatInterceptor(client SidecarClient, pacing *PacingState, mem *memory.Manager, ...) *ChatInterceptor
 type Config struct{ ... }
 type GatekeeperResult struct{ ... }
 type HandleResult struct{ ... }
 type PacingState struct{ ... }
     func NewPacingState(v perception.VerbosityMode) *PacingState
+type SidecarClient interface{ ... }
+type ToolDispatcher interface{ ... }
 type WakeReason int
     const WakeGatekeeper WakeReason = iota ...
 type WakeSignal struct{ ... }
