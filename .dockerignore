@@ -1,0 +1,8 @@
+# Build context for the Go agent image (Dockerfile). Only Go sources are
+# needed; keep local build output, dependencies and memory out of it.
+.git
+.claude
+bin
+memory
+sidecar
+coverage*

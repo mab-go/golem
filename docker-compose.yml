@@ -1,3 +1,8 @@
+# Runs the Go agent and the Mineflayer sidecar. It does not run a Minecraft
+# server: point the sidecar at yours with MINECRAFT_HOST and MINECRAFT_PORT,
+# set in your shell or in a .env file next to this one. The default reaches a
+# server listening on port 25565 of the Docker host. GOLEM_ANTHROPIC_API_KEY
+# is read from your shell too.
 services:
   golem:
     build:
@@ -6,8 +11,14 @@ services:
     environment:
       - GOLEM_SIDECAR_ADDRESS=mineflayer:50051
       - GOLEM_LOG_LEVEL=debug
+      - GOLEM_ANTHROPIC_API_KEY
+    volumes:
+      - memory:/memory
     depends_on:
       - mineflayer
+    # The agent exits if the sidecar has not joined the server yet; retry
+    # until it has.
+    restart: on-failure
 
   mineflayer:
     build:
@@ -15,10 +26,15 @@ services:
       dockerfile: Dockerfile
     ports:
       - "50051:50051"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       - GOLEM_SIDECAR_PORT=50051
-      - MINECRAFT_HOST=minecraft
-      - MINECRAFT_PORT=25565
+      - MINECRAFT_HOST=${MINECRAFT_HOST:-host.docker.internal}
+      - MINECRAFT_PORT=${MINECRAFT_PORT:-25565}
       - MINECRAFT_USERNAME=claude
       - MINECRAFT_VERSION=1.21.9
       - MINECRAFT_AUTH=offline
+
+volumes:
+  memory:
