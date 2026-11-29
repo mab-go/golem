@@ -216,12 +216,15 @@ Binaries are written to `./bin/` with version metadata from `git`.
 ### Docker Compose
 
 ```bash
+export GOLEM_ANTHROPIC_API_KEY="sk-ant-..."
 docker compose up --build
 ```
 
-This starts both the Go agent and the Mineflayer sidecar. You still need an
-external Minecraft server -- configure its address via environment variables in
-`docker-compose.yml`.
+This starts both the Go agent and the Mineflayer sidecar; it does not run a
+Minecraft server. By default the sidecar joins a server on port 25565 of the
+Docker host. To use another, set `MINECRAFT_HOST` and `MINECRAFT_PORT` in your
+shell or in a `.env` file next to `docker-compose.yml`. The agent's memory
+persists in the `memory` volume.
 
 ------------------------------------------------------------------------
 

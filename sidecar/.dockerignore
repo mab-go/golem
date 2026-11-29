@@ -1,0 +1,5 @@
+# Build context for the sidecar image (sidecar/Dockerfile). Dependencies are
+# installed inside the image, so keep the local copies out of the context.
+node_modules
+dist
+coverage

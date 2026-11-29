@@ -19,10 +19,18 @@ RUN go build \
 	-o /golem \
 	./cmd/golem
 
+# Memory directory for the runtime image. The distroless image has no shell to
+# mkdir with, so create it here and copy it over owned by the runtime user; a
+# named volume mounted at /memory then inherits that ownership.
+RUN mkdir /memory
+
 # Runtime: minimal image with only the binary.
 FROM gcr.io/distroless/static-debian12
 
 COPY --from=builder /golem /golem
+COPY --from=builder --chown=65532:65532 /memory /memory
+
+ENV GOLEM_MEMORY_DIR=/memory
 
 USER 65532:65532
 ENTRYPOINT ["/golem"]

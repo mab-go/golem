@@ -69,11 +69,15 @@ to also remove the world data volume.
 ### Option B: Docker Compose
 
 ```bash
+export GOLEM_ANTHROPIC_API_KEY="sk-ant-..."
 docker compose up --build
 ```
 
-This starts both the Go agent and sidecar. Edit `docker-compose.yml` to point
-at your Minecraft server (the compose file does not include one).
+This starts both the Go agent and sidecar, but not a Minecraft server. By
+default the sidecar joins a server on port 25565 of the Docker host; set
+`MINECRAFT_HOST` and `MINECRAFT_PORT` in your shell or in a `.env` file next to
+`docker-compose.yml` to use another. The agent's memory persists in the
+`memory` volume.
 
 ### Option C: External Server
 
