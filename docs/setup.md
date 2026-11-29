@@ -24,7 +24,7 @@ You also need:
 ## 1. Clone and Install Tools
 
 ```bash
-git clone git@github.com:mab-go/golem.git
+git clone https://github.com/mab-go/golem.git
 cd golem
 make setup
 ```
