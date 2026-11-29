@@ -72,9 +72,11 @@ func init() {
 	cmd.PersistentFlags().String("log-level", "info", "Log level: debug, info, warn, error")
 	_ = viper.BindPFlag("log_level", cmd.PersistentFlags().Lookup("log-level"))
 
-	// Sidecar connection.
-	serveCmd.Flags().String("sidecar-address", "localhost:50051", "Sidecar gRPC address (host:port)")
-	_ = viper.BindPFlag("sidecar_address", serveCmd.Flags().Lookup("sidecar-address"))
+	// Sidecar connection, shared by serve and test-actions. A viper key holds
+	// one flag binding, so binding a per-command flag twice would leave serve
+	// reading test-actions' flag; one persistent flag avoids that.
+	cmd.PersistentFlags().String("sidecar-address", "localhost:50051", "Sidecar gRPC address (host:port)")
+	_ = viper.BindPFlag("sidecar_address", cmd.PersistentFlags().Lookup("sidecar-address"))
 
 	// The Minecraft server, login, version and auth mode are the sidecar's
 	// settings (MINECRAFT_* in its environment); the agent learns the bot's
@@ -113,9 +115,6 @@ func init() {
 	_ = viper.BindPFlag(claude.ViperKeyModelDeep, serveCmd.Flags().Lookup("model-deep"))
 	serveCmd.Flags().Duration("metrics-summary-interval", 5*time.Minute, "Interval between per-model token summary log lines (0 disables)")
 	_ = viper.BindPFlag("metrics_summary_interval", serveCmd.Flags().Lookup("metrics-summary-interval"))
-
-	testActionsCmd.Flags().String("sidecar-address", "localhost:50051", "Sidecar gRPC address (host:port)")
-	_ = viper.BindPFlag("sidecar_address", testActionsCmd.Flags().Lookup("sidecar-address"))
 
 	cmd.AddCommand(serveCmd)
 	cmd.AddCommand(testActionsCmd)
