@@ -8,7 +8,7 @@ Complete walkthrough for getting golem running from a fresh clone.
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| Go | 1.26.1+ | Build the Go agent and TUI binaries |
+| Go | 1.26.11+ | Build the Go agent and TUI binaries |
 | Node.js | Current LTS | Build and run the Mineflayer sidecar |
 | protoc | 3.x+ | Only needed if modifying `proto/minecraft.proto` |
 | Docker | Optional | Docker Compose deployment or TUI-managed Minecraft server |
