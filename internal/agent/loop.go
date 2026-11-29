@@ -12,9 +12,9 @@ import (
 	"github.com/mab-go/golem/internal/claude"
 	"github.com/mab-go/golem/internal/game"
 	"github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/perception"
 	"github.com/mab-go/golem/internal/publisher"
+	"github.com/mab-go/logging"
 )
 
 // Run starts the event subscription, perception loop, and heartbeat, then

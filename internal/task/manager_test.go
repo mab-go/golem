@@ -9,7 +9,7 @@ import (
 
 	sidecar "github.com/mab-go/golem/internal/grpc"
 	pb "github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
+	"github.com/mab-go/logging"
 )
 
 type eventCollector struct {

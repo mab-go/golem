@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mab-go/golem/internal/logging"
+	"github.com/mab-go/logging"
 )
 
 func TestMetricsRecordAggregates(t *testing.T) {

@@ -41,6 +41,7 @@ the sidecar when it connects.
 | `--heartbeat` | `45s` | Max idle time before forced wake |
 | `--gatekeeper-timeout` | `5s` | Timeout for gatekeeper classification |
 | `--task-timeout` | `10m` | Max duration for Tier 2 streaming tasks |
+| `--log-level` | `info` | Log level: `debug`, `info`, `warn`, `error` (also applies to `test-actions`) |
 
 ### Model Flags
 
@@ -60,7 +61,6 @@ the sidecar when it connects.
 - [`claude`](../../internal/claude/)
 - [`grpc`](../../internal/grpc/)
 - [`pb`](../../internal/grpc/pb/)
-- [`logging`](../../internal/logging/)
 - [`memory`](../../internal/memory/)
 - [`perception`](../../internal/perception/)
 - [`publisher`](../../internal/publisher/)

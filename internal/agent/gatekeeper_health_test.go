@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mab-go/golem/internal/logging"
+	"github.com/mab-go/logging"
 )
 
 func testLogger(buf *bytes.Buffer) logging.Logger {
@@ -14,7 +14,7 @@ func testLogger(buf *bytes.Buffer) logging.Logger {
 }
 
 func countWarnings(buf *bytes.Buffer) int {
-	return strings.Count(buf.String(), "level=warning")
+	return strings.Count(buf.String(), "level=WARN")
 }
 
 func TestGatekeeperHealthBelowThreshold(t *testing.T) {

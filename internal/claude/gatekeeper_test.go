@@ -9,8 +9,8 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go"
 	"github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/perception"
+	"github.com/mab-go/logging"
 )
 
 func TestFormatGatekeeperInput_Full(t *testing.T) {

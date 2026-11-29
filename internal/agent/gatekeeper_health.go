@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mab-go/golem/internal/logging"
+	"github.com/mab-go/logging"
 )
 
 type gatekeeperCall struct {

@@ -11,11 +11,11 @@ import (
 	"github.com/mab-go/golem/internal/game"
 	sidecar "github.com/mab-go/golem/internal/grpc"
 	"github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/memory"
 	"github.com/mab-go/golem/internal/perception"
 	"github.com/mab-go/golem/internal/publisher"
 	"github.com/mab-go/golem/internal/task"
+	"github.com/mab-go/logging"
 )
 
 // Config bundles the tunables the agent needs at construction.

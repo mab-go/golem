@@ -12,8 +12,8 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/publisher"
+	"github.com/mab-go/logging"
 )
 
 type dockerServer struct {

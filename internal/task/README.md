@@ -34,7 +34,6 @@ type Manager struct{ ... }
 
 - [`grpc`](../grpc/)
 - [`pb`](../grpc/pb/)
-- [`logging`](../logging/)
 - [`perception`](../perception/)
 
 <!-- END:generated:dependencies -->

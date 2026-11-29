@@ -1,6 +1,6 @@
 package agent
 
-import "github.com/mab-go/golem/internal/logging"
+import "github.com/mab-go/logging"
 
 // Lifecycle
 const (

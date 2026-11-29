@@ -63,7 +63,6 @@ make cyclo
 | `grpc/` | Client wrapper for sidecar RPCs. `pb/` has generated protobuf code. |
 | `perception/` | Formats gRPC perception data as prose or structured text |
 | `memory/` | On-disk markdown/JSON files: journal, goals, world-knowledge, inventory-notes, social |
-| `logging/` | Logrus wrapper (mab-go pattern -- DO NOT MODIFY) |
 | `publisher/` | Fire-and-forget event bridge to TUI |
 | `version/` | ldflags injection (Version, Commit, Date) |
 

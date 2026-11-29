@@ -149,12 +149,11 @@ anything.
 | Package | Description | Files |
 |---------|-------------|-------|
 | [`cmd/golem`](cmd/golem/) | Package main is the main package for the golem application. | 2 |
-| [`cmd/golem-tui`](cmd/golem-tui/) | Package main is the entry point for the golem-tui binary. | 26 |
+| [`cmd/golem-tui`](cmd/golem-tui/) | Package main is the entry point for the golem-tui binary. | 27 |
 | [`internal/agent`](internal/agent/) | Package agent implements the Perceive-Think-Act-Remember agentic loop. | 11 |
 | [`internal/claude`](internal/claude/) | Package claude wraps the Anthropic SDK for Claude API communication. | 13 |
 | [`internal/game`](internal/game/) | Package game provides action handlers bridging Claude tool calls to gRPC. | 9 |
 | [`internal/grpc`](internal/grpc/) | Package grpc implements the gRPC client for the Mineflayer sidecar. | 2 |
-| [`internal/logging`](internal/logging/) | Package logging provides a logging system for the application. | 8 |
 | [`internal/memory`](internal/memory/) | Package memory manages the agent's persistent memory files on disk. | 2 |
 | [`internal/perception`](internal/perception/) | Package perception formats raw game data into text-adventure descriptions. | 3 |
 | [`internal/publisher`](internal/publisher/) | Package publisher defines the EventPublisher interface used to bridge the agent loop to external ... | 2 |
@@ -260,6 +259,7 @@ be set as an environment variable (e.g., `--memory-dir` -> `GOLEM_MEMORY_DIR`).
 | `GOLEM_GATEKEEPER_TIMEOUT` | `5s` | Timeout for gatekeeper Haiku calls |
 | `GOLEM_TASK_TIMEOUT` | `10m` | Max duration for background Tier 2 tasks |
 | `GOLEM_MAX_TOKENS` | `4096` | Max tokens per API response |
+| `GOLEM_LOG_LEVEL` | `info` | Log level: `debug`, `info`, `warn`, `error` |
 
 ### Sidecar
 

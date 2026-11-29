@@ -5,8 +5,8 @@ import (
 	"time"
 
 	sidecar "github.com/mab-go/golem/internal/grpc"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/publisher"
+	"github.com/mab-go/logging"
 )
 
 // LogMsg carries a structured log entry from the TUILogger into the TUI.

@@ -83,7 +83,6 @@ type WakeSignal struct{ ... }
 - [`game`](../game/)
 - [`grpc`](../grpc/)
 - [`pb`](../grpc/pb/)
-- [`logging`](../logging/)
 - [`memory`](../memory/)
 - [`perception`](../perception/)
 - [`publisher`](../publisher/)

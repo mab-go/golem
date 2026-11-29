@@ -14,8 +14,8 @@ import (
 	"github.com/spf13/viper"
 
 	"github.com/mab-go/golem/internal/claude"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/version"
+	"github.com/mab-go/logging"
 )
 
 func main() {
@@ -41,6 +41,7 @@ func main() {
 	f.String("sidecar-port", "50051", "port for sidecar to listen on")
 	f.Bool("sidecar-restart", true, "auto-restart sidecar on crash (max 5 attempts)")
 	f.String("log-dir", "", "write agent/sidecar/server logs to files in this directory")
+	f.String("log-level", "info", "agent log level: debug, info, warn, error")
 
 	// Server management flags.
 	f.Bool("server", false, "manage a Minecraft server via Docker")
@@ -76,6 +77,7 @@ func main() {
 	_ = viper.BindPFlag("sidecar_port", f.Lookup("sidecar-port"))
 	_ = viper.BindPFlag("sidecar_restart", f.Lookup("sidecar-restart"))
 	_ = viper.BindPFlag("log_dir", f.Lookup("log-dir"))
+	_ = viper.BindPFlag("log_level", f.Lookup("log-level"))
 	_ = viper.BindPFlag("server", f.Lookup("server"))
 	_ = viper.BindPFlag("server_image", f.Lookup("server-image"))
 	_ = viper.BindPFlag("server_port", f.Lookup("server-port"))
@@ -112,6 +114,24 @@ func wordSepNormalizeFunc(_ *pflag.FlagSet, name string) pflag.NormalizedName {
 	return pflag.NormalizedName(name)
 }
 
+// parseLogLevel converts a case-insensitive level name to a logging.Level. It
+// returns an error for unrecognized names so an invalid --log-level / env value
+// fails fast at startup.
+func parseLogLevel(s string) (logging.Level, error) {
+	switch strings.ToLower(strings.TrimSpace(s)) {
+	case "debug":
+		return logging.DebugLevel, nil
+	case "info":
+		return logging.InfoLevel, nil
+	case "warn":
+		return logging.WarnLevel, nil
+	case "error":
+		return logging.ErrorLevel, nil
+	default:
+		return 0, fmt.Errorf("invalid log level: %q (want debug, info, warn, or error)", s)
+	}
+}
+
 func runTUI(cmd *cobra.Command, _ []string) error {
 	demo, _ := cmd.Flags().GetBool("demo")
 	if demo {
@@ -128,10 +148,14 @@ func runTUI(cmd *cobra.Command, _ []string) error {
 	default:
 		return fmt.Errorf("invalid --mc-auth value %q (want offline|microsoft)", cfg.MCAuth)
 	}
+	logLevel, err := parseLogLevel(viper.GetString("log_level"))
+	if err != nil {
+		return err
+	}
+	logging.SetDefaultConfig(logging.Config{Level: logLevel})
 
 	var lf *logFiles
 	if cfg.LogDir != "" {
-		var err error
 		lf, err = openLogFiles(cfg.LogDir)
 		if err != nil {
 			return fmt.Errorf("open log files: %w", err)
@@ -145,17 +169,11 @@ func runTUI(cmd *cobra.Command, _ []string) error {
 	m.logFiles = lf
 	p := tea.NewProgram(m)
 
-	log := logging.NewTUILogger(func(entry logging.LogEntry) {
+	log := NewTUILogger(logLevel, func(entry LogEntry) {
 		if lf != nil {
 			lf.WriteAgentLog(entry)
 		}
-		p.Send(LogMsg{
-			Time:    entry.Time,
-			Level:   entry.Level,
-			Event:   entry.Event,
-			Message: entry.Message,
-			Fields:  entry.Fields,
-		})
+		p.Send(LogMsg(entry))
 	})
 
 	pub := newTUIPublisher(func(msg tea.Msg) { p.Send(msg) })
@@ -167,7 +185,7 @@ func runTUI(cmd *cobra.Command, _ []string) error {
 	ctx, cancel := context.WithCancel(context.Background())
 	go orch.Start(ctx)
 
-	_, err := p.Run()
+	_, err = p.Run()
 
 	cancel()
 	if cfg.ServerEnabled {

@@ -9,8 +9,8 @@ import (
 
 	sidecar "github.com/mab-go/golem/internal/grpc"
 	pb "github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/perception"
+	"github.com/mab-go/logging"
 )
 
 const eventTaskError logging.Event = "agent.task_error"

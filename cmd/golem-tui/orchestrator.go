@@ -13,10 +13,10 @@ import (
 	"github.com/mab-go/golem/internal/agent"
 	"github.com/mab-go/golem/internal/claude"
 	sidecar "github.com/mab-go/golem/internal/grpc"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/memory"
 	"github.com/mab-go/golem/internal/perception"
 	"github.com/mab-go/golem/internal/publisher"
+	"github.com/mab-go/logging"
 )
 
 type orchestratorConfig struct {

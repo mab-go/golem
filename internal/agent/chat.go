@@ -7,9 +7,9 @@ import (
 
 	"github.com/mab-go/golem/internal/claude"
 	"github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/memory"
 	"github.com/mab-go/golem/internal/perception"
+	"github.com/mab-go/logging"
 )
 
 // OperatorCommandPrefix prefixes operator commands in chat. Messages starting

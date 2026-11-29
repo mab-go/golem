@@ -107,7 +107,6 @@ type Usage struct{ ... }
 <!-- BEGIN:generated:dependencies -->
 
 - [`pb`](../grpc/pb/)
-- [`logging`](../logging/)
 - [`memory`](../memory/)
 - [`perception`](../perception/)
 
