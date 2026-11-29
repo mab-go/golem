@@ -87,7 +87,7 @@ overridable via `GOLEM_MODEL_*`):
 
 - **Tier 0** -- 1:1 Mineflayer wrappers (atomic, single bot API call)
 - **Tier 1** -- Text-adventure verbs ("navigate to", "craft item",
-  "harvest block")
+  "smelt item")
 - **Tier 2** -- Goal-oriented streaming tasks (multi-step, cancellable,
   progress-reporting)
 - **Tier 3** -- Read-only planning queries (safe to call freely, no
