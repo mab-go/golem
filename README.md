@@ -3,7 +3,6 @@
 <p align="center">
   <a href="https://github.com/mab-go/golem/actions"><img src="https://img.shields.io/github/check-runs/mab-go/golem/main?style=flat&labelColor=555555&label=checks" alt="Build Status" /></a>
   <a href="https://codecov.io/gh/mab-go/golem"><img src="https://img.shields.io/codecov/c/github/mab-go/golem?style=flat&logo=codecov&logoColor=white&labelColor=555555" alt="Code Coverage" /></a>
-  <a href="https://goreportcard.com/report/github.com/mab-go/golem"><img src="https://goreportcard.com/badge/github.com/mab-go/golem" alt="Go Report Card" /></a>
   <a href="https://pkg.go.dev/github.com/mab-go/golem"><img src="https://img.shields.io/badge/-reference-00ADD8?style=flat&logo=go&logoColor=white&labelColor=555555" alt="Go Reference" /></a>
   <a href="https://deepwiki.com/mab-go/golem"><img src="https://img.shields.io/badge/DeepWiki-golem-blue?style=flat&logoColor=white&labelColor=555555" alt="Ask DeepWiki"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/mab-go/golem?cachebuster=5000" alt="License: MIT" /></a>
