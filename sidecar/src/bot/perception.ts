@@ -33,6 +33,7 @@ export function readVitalSigns(bot: Bot): GetVitalSignsResponse {
     mainHand: mapItem(bot.heldItem),
     offHand: mapItem(bot.inventory.slots[45] ?? null),
     effects: mapEffects(bot.entity.effects, mcData),
+    username: bot.username,
   }
 }
 

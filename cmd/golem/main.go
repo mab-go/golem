@@ -65,17 +65,9 @@ func init() {
 	serveCmd.Flags().String("sidecar-address", "localhost:50051", "Sidecar gRPC address (host:port)")
 	_ = viper.BindPFlag("sidecar_address", serveCmd.Flags().Lookup("sidecar-address"))
 
-	// Minecraft connection (read by the sidecar via its own env, included here for reference/status).
-	serveCmd.Flags().String("minecraft-host", "localhost", "Minecraft server host")
-	_ = viper.BindPFlag("minecraft_host", serveCmd.Flags().Lookup("minecraft-host"))
-	serveCmd.Flags().Int("minecraft-port", 25565, "Minecraft server port")
-	_ = viper.BindPFlag("minecraft_port", serveCmd.Flags().Lookup("minecraft-port"))
-	serveCmd.Flags().String("minecraft-username", "claude", "Bot username")
-	_ = viper.BindPFlag("minecraft_username", serveCmd.Flags().Lookup("minecraft-username"))
-	serveCmd.Flags().String("minecraft-version", "1.21.9", "Minecraft version")
-	_ = viper.BindPFlag("minecraft_version", serveCmd.Flags().Lookup("minecraft-version"))
-	serveCmd.Flags().String("minecraft-auth", "offline", "Minecraft auth mode (offline|microsoft)")
-	_ = viper.BindPFlag("minecraft_auth", serveCmd.Flags().Lookup("minecraft-auth"))
+	// The Minecraft server, login, version and auth mode are the sidecar's
+	// settings (MINECRAFT_* in its environment); the agent learns the bot's
+	// in-game name from the sidecar at handshake.
 
 	// Agent tunables.
 	serveCmd.Flags().String("memory-dir", "./memory", "Directory for persistent memory files")
@@ -144,7 +136,6 @@ type serveConfig struct {
 	gatekeeperTimeout      time.Duration
 	maxTokens              int64
 	apiKey                 string
-	botUsername            string
 	metricsSummaryInterval time.Duration
 	taskTimeout            time.Duration
 }
@@ -174,20 +165,12 @@ func readServeConfig() (serveConfig, error) {
 		gatekeeperTimeout:      viper.GetDuration("gatekeeper_timeout"),
 		maxTokens:              viper.GetInt64("max_tokens"),
 		apiKey:                 apiKey,
-		botUsername:            viper.GetString("minecraft_username"),
 		metricsSummaryInterval: viper.GetDuration("metrics_summary_interval"),
 		taskTimeout:            viper.GetDuration("task_timeout"),
 	}, nil
 }
 
 func runServe(_ *cobra.Command, _ []string) error {
-	mcAuth := viper.GetString("minecraft_auth")
-	switch mcAuth {
-	case "offline", "microsoft":
-	default:
-		return fmt.Errorf("invalid --minecraft-auth value %q (want offline|microsoft)", mcAuth)
-	}
-
 	cfg, err := readServeConfig()
 	if err != nil {
 		return err
@@ -201,7 +184,6 @@ func runServe(_ *cobra.Command, _ []string) error {
 		"workhorse": claude.ModelWorkhorse,
 		"deep":      claude.ModelDeep,
 		"memory":    cfg.memDir,
-		"username":  cfg.botUsername,
 	})
 	log.Info(eventStarting)
 
@@ -213,9 +195,11 @@ func runServe(_ *cobra.Command, _ []string) error {
 
 	connCtx, connCancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer connCancel()
-	if _, err := client.GetVitalSigns(connCtx); err != nil {
+	vitals, err := client.GetVitalSigns(connCtx)
+	if err != nil {
 		return fmt.Errorf("sidecar handshake (GetVitalSigns): %w", err)
 	}
+	log.WithField("username", vitals.GetUsername()).Info(eventSidecarReady)
 
 	mem, err := memory.New(cfg.memDir)
 	if err != nil {
@@ -233,7 +217,7 @@ func runServe(_ *cobra.Command, _ []string) error {
 	ag := agent.New(
 		ctx,
 		agent.Config{
-			BotUsername:            cfg.botUsername,
+			BotUsername:            vitals.GetUsername(),
 			PerceptionFormat:       cfg.perceptionFormat,
 			PerceptionRadius:       cfg.perceptionRadius,
 			HistoryMessages:        cfg.historyMessages,

@@ -251,7 +251,6 @@ be set as an environment variable (e.g., `--memory-dir` -> `GOLEM_MEMORY_DIR`).
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `GOLEM_SIDECAR_ADDRESS` | `localhost:50051` | Sidecar gRPC address |
-| `GOLEM_MINECRAFT_USERNAME` | `claude` | Bot's in-game name; must match the sidecar's `MINECRAFT_USERNAME` |
 | `GOLEM_MEMORY_DIR` | `./memory` | Directory for persistent memory files |
 | `GOLEM_PERCEPTION_FORMAT` | `prose` | Perception text format (`prose` or `structured`) |
 | `GOLEM_PERCEPTION_RADIUS` | `16` | Block radius for perception |
@@ -266,8 +265,9 @@ be set as an environment variable (e.g., `--memory-dir` -> `GOLEM_MEMORY_DIR`).
 
 The sidecar is the process that joins the Minecraft server, and it reads its
 own environment rather than the agent's flags. `golem-tui` sets these for you
-from its `--mc-*` and `--sidecar-port` flags; when you run the sidecar
-yourself, set them in its environment.
+from its `--mc-*`, `--bot-username` and `--sidecar-port` flags; when you run
+the sidecar yourself, set them in its environment. Either way, the agent learns
+the bot's in-game name from the sidecar.
 
 | Variable | Default | Description |
 |----------|---------|-------------|

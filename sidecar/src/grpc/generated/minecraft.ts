@@ -156,6 +156,11 @@ export interface GetVitalSignsResponse {
   mainHand: InventoryItem | undefined;
   offHand: InventoryItem | undefined;
   effects: StatusEffect[];
+  /**
+   * The bot's in-game name as the server knows it. Under Microsoft auth this
+   * is the account's profile name, not the configured login name.
+   */
+  username: string;
 }
 
 export interface GetSurroundingsRequest {
@@ -1137,6 +1142,7 @@ function createBaseGetVitalSignsResponse(): GetVitalSignsResponse {
     mainHand: undefined,
     offHand: undefined,
     effects: [],
+    username: "",
   };
 }
 
@@ -1177,6 +1183,9 @@ export const GetVitalSignsResponse: MessageFns<GetVitalSignsResponse> = {
     }
     for (const v of message.effects) {
       StatusEffect.encode(v!, writer.uint32(98).fork()).join();
+    }
+    if (message.username !== "") {
+      writer.uint32(106).string(message.username);
     }
     return writer;
   },
@@ -1284,6 +1293,14 @@ export const GetVitalSignsResponse: MessageFns<GetVitalSignsResponse> = {
           message.effects.push(StatusEffect.decode(reader, reader.uint32()));
           continue;
         }
+        case 13: {
+          if (tag !== 106) {
+            break;
+          }
+
+          message.username = reader.string();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -1314,6 +1331,7 @@ export const GetVitalSignsResponse: MessageFns<GetVitalSignsResponse> = {
       ? InventoryItem.fromPartial(object.offHand)
       : undefined;
     message.effects = object.effects?.map((e) => StatusEffect.fromPartial(e)) || [];
+    message.username = object.username ?? "";
     return message;
   },
 };

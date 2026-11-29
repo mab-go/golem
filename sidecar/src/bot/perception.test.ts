@@ -107,6 +107,11 @@ describe("readVitalSigns", () => {
     expect(vitals.foodSaturation).toBe(3.5)
   })
 
+  it("reports the bot's in-game name", () => {
+    const vitals = readVitalSigns(createMockBot({ username: "Golem_Bot" }))
+    expect(vitals.username).toBe("Golem_Bot")
+  })
+
   it("reads experience and game mode", () => {
     const bot = createMockBot({ xpLevel: 7, xpProgress: 0.5, gameMode: "creative" })
     const vitals = readVitalSigns(bot)

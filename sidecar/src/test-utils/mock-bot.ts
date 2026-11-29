@@ -32,6 +32,7 @@ interface MockBlock {
 }
 
 interface MockBotOptions {
+  username?: string
   position?: Vec3
   health?: number
   food?: number
@@ -73,6 +74,7 @@ export function createMockBot(opts?: MockBotOptions): Bot {
   const blockMap = new Map<string, MockBlock>()
 
   const bot = {
+    username: opts?.username ?? "claude",
     entity: selfEntity,
     entities,
     health: opts?.health ?? 20,
