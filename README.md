@@ -183,16 +183,17 @@ anything.
 ## Quick Start
 
 ```bash
-git clone git@github.com:mab-go/golem.git
+git clone https://github.com/mab-go/golem.git
 cd golem
 make setup  # Install Go tools + sidecar npm deps
+make build  # Build bin/golem, bin/golem-tui, and the sidecar
 
-export GOLEM_ANTHROPIC_API_KEY="sk-ant-..."
-
-# Terminal 1: Start the sidecar
+# Terminal 1: Start the sidecar. It joins the Minecraft server at
+# localhost:25565 (set MINECRAFT_HOST / MINECRAFT_PORT to change).
 cd sidecar && npm start
 
 # Terminal 2: Start the agent
+export GOLEM_ANTHROPIC_API_KEY="sk-ant-..."
 make run ARGS="serve"
 ```
 
@@ -206,7 +207,7 @@ For the full walkthrough (Minecraft server setup, Docker, TUI), see
 ### Build from Source
 
 ```bash
-git clone git@github.com:mab-go/golem.git
+git clone https://github.com/mab-go/golem.git
 cd golem
 make build  # Build bin/golem, bin/golem-tui, and sidecar
 ```
