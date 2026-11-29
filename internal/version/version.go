@@ -53,17 +53,19 @@ func fillFromBuildInfo(bi *debug.BuildInfo) {
 		Version = bi.Main.Version
 	}
 	for _, s := range bi.Settings {
-		switch s.Key {
-		case "vcs.revision":
-			if Commit == unsetCommit && s.Value != "" {
-				Commit = s.Value
-			}
-		case "vcs.time":
-			// RFC 3339 in UTC, e.g. 2026-10-22T22:54:31Z.
-			if Date == unsetDate && len(s.Value) >= len("2006-01-02") {
-				Date = s.Value[:len("2006-01-02")]
-			}
-		}
+		fillFromVCSSetting(s)
+	}
+}
+
+// fillFromVCSSetting fills Commit or Date from one VCS build setting, if the
+// ldflags left it at its default.
+func fillFromVCSSetting(s debug.BuildSetting) {
+	switch {
+	case s.Key == "vcs.revision" && Commit == unsetCommit && s.Value != "":
+		Commit = s.Value
+	case s.Key == "vcs.time" && Date == unsetDate && len(s.Value) >= len("2006-01-02"):
+		// RFC 3339 in UTC, e.g. 2026-10-22T22:54:31Z.
+		Date = s.Value[:len("2006-01-02")]
 	}
 }
 
