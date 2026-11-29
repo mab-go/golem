@@ -9,8 +9,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-
-	"github.com/mab-go/golem/internal/logging"
 )
 
 type logFiles struct {
@@ -96,7 +94,7 @@ func (lf *logFiles) Close() {
 	lf.server.close()
 }
 
-func (lf *logFiles) WriteAgentLog(entry logging.LogEntry) {
+func (lf *logFiles) WriteAgentLog(entry LogEntry) {
 	var b strings.Builder
 	b.WriteString(entry.Time.Format("2006-01-02T15:04:05.000"))
 	b.WriteString(" ")

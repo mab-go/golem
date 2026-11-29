@@ -28,16 +28,31 @@ golem-tui [flags]    Launch the TUI mission control
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--demo` | `false` | Run with simulated agent (no sidecar/server needed) |
-| `--no-agent` | `false` | Start TUI without launching the agent subprocess |
-| `--sidecar-dir` | auto-detected | Custom path to sidecar directory |
-| `--log-file` | none | Write debug logs to file |
-| `--manage-server` | `false` | Start/stop a Docker Minecraft server |
-| `--server-image` | `itzg/minecraft-server` | Docker image for managed server |
+| `--demo` | `false` | Run with simulated data (no sidecar or server needed) |
+| `--no-agent` | `false` | Start the server and sidecar but skip the Claude agent (dev mode) |
+| `--sidecar-dir` | `./sidecar` | Sidecar working directory |
+| `--sidecar-port` | `50051` | Port for the sidecar to listen on |
+| `--sidecar-restart` | `true` | Auto-restart the sidecar on crash (max 5 attempts) |
+| `--log-dir` | none | Write agent, sidecar, and server logs to files in this directory |
+| `--log-level` | `info` | Agent log level: `debug`, `info`, `warn`, `error` |
+| `--server` | `false` | Manage a Minecraft server via Docker |
+| `--server-image` | `itzg/minecraft-server` | Docker image for the managed server |
 | `--server-port` | `25565` | Minecraft server port |
+| `--server-name` | `golem-mc-server` | Docker container name |
+| `--server-remove` | `false` | Remove the server container on exit |
+| `--server-volume` | `<server-name>-data` | Docker volume for world data |
+| `--server-remove-data` | `false` | Remove the world data volume on exit (requires `--server-remove`) |
+| `--bot-username` | `claude` | Bot login name, passed to the sidecar |
+| `--mc-host` | `localhost` | Minecraft server host, passed to the sidecar |
+| `--mc-port` | `25565` | Minecraft server port, passed to the sidecar |
+| `--mc-version` | `1.21.9` | Minecraft version, passed to the sidecar |
 
-All agent tuning flags from `golem serve` are also accepted
-(perception, memory, model overrides, timeouts).
+The agent flags from `golem serve` are also accepted: `--sidecar-address`,
+`--anthropic-api-key`, `--memory-dir`, `--perception-format`,
+`--perception-radius`, `--history-messages`, `--perception-tick`,
+`--heartbeat`, `--gatekeeper-timeout`, `--task-timeout`, `--max-tokens`, and
+`--metrics-summary-interval`. Model overrides use the `GOLEM_MODEL_*`
+environment variables.
 
 ### Key Bindings
 
@@ -56,7 +71,6 @@ All agent tuning flags from `golem serve` are also accepted
 - [`claude`](../../internal/claude/)
 - [`grpc`](../../internal/grpc/)
 - [`pb`](../../internal/grpc/pb/)
-- [`logging`](../../internal/logging/)
 - [`memory`](../../internal/memory/)
 - [`perception`](../../internal/perception/)
 - [`publisher`](../../internal/publisher/)

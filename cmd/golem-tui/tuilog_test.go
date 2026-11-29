@@ -1,14 +1,16 @@
-package logging
+package main
 
 import (
 	"fmt"
 	"sync"
 	"testing"
+
+	"github.com/mab-go/logging"
 )
 
 func TestTUILogger_BasicLevels(t *testing.T) {
 	var entries []LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entries = append(entries, e)
 	})
 
@@ -22,13 +24,13 @@ func TestTUILogger_BasicLevels(t *testing.T) {
 	}
 
 	expected := []struct {
-		level Level
+		level logging.Level
 		msg   string
 	}{
-		{DebugLevel, "debug msg"},
-		{InfoLevel, "info msg"},
-		{WarnLevel, "warn msg"},
-		{ErrorLevel, "error msg"},
+		{logging.DebugLevel, "debug msg"},
+		{logging.InfoLevel, "info msg"},
+		{logging.WarnLevel, "warn msg"},
+		{logging.ErrorLevel, "error msg"},
 	}
 
 	for i, e := range expected {
@@ -43,11 +45,11 @@ func TestTUILogger_BasicLevels(t *testing.T) {
 
 func TestTUILogger_EventExtraction(t *testing.T) {
 	var entry LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entry = e
 	})
 
-	log.Info(Event("agent.wake"), "cycle started")
+	log.Info(logging.Event("agent.wake"), "cycle started")
 
 	if entry.Event != "agent.wake" {
 		t.Errorf("event = %q, want %q", entry.Event, "agent.wake")
@@ -59,11 +61,11 @@ func TestTUILogger_EventExtraction(t *testing.T) {
 
 func TestTUILogger_EventOnly(t *testing.T) {
 	var entry LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entry = e
 	})
 
-	log.Info(Event("agent.wake"))
+	log.Info(logging.Event("agent.wake"))
 
 	if entry.Event != "agent.wake" {
 		t.Errorf("event = %q, want %q", entry.Event, "agent.wake")
@@ -75,7 +77,7 @@ func TestTUILogger_EventOnly(t *testing.T) {
 
 func TestTUILogger_FormatArgs(t *testing.T) {
 	var entry LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entry = e
 	})
 
@@ -88,7 +90,7 @@ func TestTUILogger_FormatArgs(t *testing.T) {
 
 func TestTUILogger_WithField(t *testing.T) {
 	var entry LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entry = e
 	})
 
@@ -101,11 +103,11 @@ func TestTUILogger_WithField(t *testing.T) {
 
 func TestTUILogger_WithFields(t *testing.T) {
 	var entry LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entry = e
 	})
 
-	log.WithFields(Fields{"a": 1, "b": "two"}).Info("test")
+	log.WithFields(logging.Fields{"a": 1, "b": "two"}).Info("test")
 
 	if v := entry.Fields["a"]; v != 1 {
 		t.Errorf("fields[a] = %v, want 1", v)
@@ -117,7 +119,7 @@ func TestTUILogger_WithFields(t *testing.T) {
 
 func TestTUILogger_WithError(t *testing.T) {
 	var entry LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entry = e
 	})
 
@@ -130,7 +132,7 @@ func TestTUILogger_WithError(t *testing.T) {
 
 func TestTUILogger_ImmutableFields(t *testing.T) {
 	var entries []LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entries = append(entries, e)
 	})
 
@@ -149,7 +151,7 @@ func TestTUILogger_ImmutableFields(t *testing.T) {
 
 func TestTUILogger_Copy(t *testing.T) {
 	var entries []LogEntry
-	log := NewTUILogger(func(e LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(e LogEntry) {
 		entries = append(entries, e)
 	})
 
@@ -169,7 +171,7 @@ func TestTUILogger_Copy(t *testing.T) {
 func TestTUILogger_ConcurrentSafety(t *testing.T) {
 	var mu sync.Mutex
 	var count int
-	log := NewTUILogger(func(_ LogEntry) {
+	log := NewTUILogger(logging.DebugLevel, func(_ LogEntry) {
 		mu.Lock()
 		count++
 		mu.Unlock()
@@ -189,7 +191,7 @@ func TestTUILogger_ConcurrentSafety(t *testing.T) {
 }
 
 func TestTUILogger_Panic(t *testing.T) {
-	log := NewTUILogger(func(_ LogEntry) {})
+	log := NewTUILogger(logging.DebugLevel, func(_ LogEntry) {})
 
 	defer func() {
 		if r := recover(); r == nil {
@@ -197,4 +199,23 @@ func TestTUILogger_Panic(t *testing.T) {
 		}
 	}()
 	log.Panic("boom")
+}
+
+func TestTUILogger_MinLevel(t *testing.T) {
+	var entries []LogEntry
+	log := NewTUILogger(logging.WarnLevel, func(e LogEntry) {
+		entries = append(entries, e)
+	})
+
+	log.Debug("dropped")
+	log.Info("dropped")
+	log.WithField("k", "v").Warn("kept")
+	log.Copy().Error("kept")
+
+	if len(entries) != 2 {
+		t.Fatalf("expected 2 entries at WARN and above, got %d", len(entries))
+	}
+	if entries[0].Level != logging.WarnLevel || entries[1].Level != logging.ErrorLevel {
+		t.Errorf("levels = %v, %v; want WARN, ERROR", entries[0].Level, entries[1].Level)
+	}
 }

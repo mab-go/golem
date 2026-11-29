@@ -1,6 +1,6 @@
 package main
 
-import "github.com/mab-go/golem/internal/logging"
+import "github.com/mab-go/logging"
 
 const (
 	eventFatalCommand logging.Event = "main.fatal_command"

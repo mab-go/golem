@@ -8,7 +8,7 @@ require (
 	charm.land/lipgloss/v2 v2.0.3
 	github.com/anthropics/anthropic-sdk-go v1.33.0
 	github.com/charmbracelet/x/ansi v0.11.7
-	github.com/sirupsen/logrus v1.9.4
+	github.com/mab-go/logging v0.2.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	github.com/spf13/viper v1.21.0

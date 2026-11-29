@@ -51,8 +51,12 @@ content filter false positives: `interact_with_entity(cow, harvest)` not
 **Config.** Viper with env prefix `GOLEM`. Key: `GOLEM_ANTHROPIC_API_KEY`. Model
 overrides: `GOLEM_MODEL_PLAYER`, `_WRITER`, `_WORKHORSE`, `_DEEP`.
 
-**Logging.** `internal/logging/` follows the mab-go pattern. DO NOT MODIFY this
-package.
+**Logging.** Use `github.com/mab-go/logging` (slog-based). Each package
+declares its events as unexported `logging.Event` constants in `events.go`,
+named `package.snake_case` (e.g. `agent.cycle_failed`), and passes the event
+as the first argument: `log.WithError(err).Warn(eventCycleFailed)`. Both
+binaries take `--log-level` / `GOLEM_LOG_LEVEL` (default `info`); the TUI's
+log-pane logger lives in `cmd/golem-tui/tuilog.go`.
 
 **Generated code.** `internal/grpc/pb/` is committed and never hand-edited. Run
 `make proto` to regenerate after editing `proto/minecraft.proto`.

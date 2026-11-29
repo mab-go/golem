@@ -9,11 +9,11 @@ import (
 	"time"
 
 	"github.com/mab-go/golem/internal/claude"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/memory"
 	"github.com/mab-go/golem/internal/perception"
 	"github.com/mab-go/golem/internal/publisher"
 	"github.com/mab-go/golem/internal/task"
+	"github.com/mab-go/logging"
 )
 
 // DefaultToolTimeout is the per-tool context deadline.

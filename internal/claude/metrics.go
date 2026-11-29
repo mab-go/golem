@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mab-go/golem/internal/logging"
+	"github.com/mab-go/logging"
 )
 
 // ModelTotals is the cumulative token accounting for a single model ID.

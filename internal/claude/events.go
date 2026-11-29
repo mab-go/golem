@@ -1,6 +1,6 @@
 package claude
 
-import "github.com/mab-go/golem/internal/logging"
+import "github.com/mab-go/logging"
 
 const (
 	eventTextDelta    logging.Event = "anthropic.text_delta"

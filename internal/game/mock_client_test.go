@@ -7,10 +7,10 @@ import (
 
 	sidecar "github.com/mab-go/golem/internal/grpc"
 	pb "github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/memory"
 	"github.com/mab-go/golem/internal/perception"
 	"github.com/mab-go/golem/internal/task"
+	"github.com/mab-go/logging"
 )
 
 var _ Client = (*mockClient)(nil)

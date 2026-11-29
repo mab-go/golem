@@ -14,11 +14,11 @@ import (
 	"github.com/mab-go/golem/internal/claude"
 	sidecar "github.com/mab-go/golem/internal/grpc"
 	"github.com/mab-go/golem/internal/grpc/pb"
-	"github.com/mab-go/golem/internal/logging"
 	"github.com/mab-go/golem/internal/memory"
 	"github.com/mab-go/golem/internal/perception"
 	"github.com/mab-go/golem/internal/publisher"
 	"github.com/mab-go/golem/internal/version"
+	"github.com/mab-go/logging"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -31,6 +31,14 @@ var (
 		Short:   "An autonomous AI agent that plays Minecraft",
 		Long:    "golem is an autonomous AI agent (powered by Claude) that plays Minecraft as a genuine co-op survival partner.",
 		Version: fmt.Sprintf("golem %s (%s; %s)", version.Version, version.ShortCommit(), version.Date),
+		PersistentPreRunE: func(_ *cobra.Command, _ []string) error {
+			lvl, err := parseLogLevel(viper.GetString("log_level"))
+			if err != nil {
+				return err
+			}
+			logging.SetDefaultConfig(logging.Config{Level: lvl})
+			return nil
+		},
 		Run: func(_ *cobra.Command, _ []string) {
 			fmt.Printf("golem %s (%s; %s)\n", version.Version, version.ShortCommit(), version.Date)
 		},
@@ -60,6 +68,9 @@ func init() {
 	})
 	cmd.SetGlobalNormalizationFunc(wordSepNormalizeFunc)
 	cmd.SetVersionTemplate("{{.Version}}\n")
+
+	cmd.PersistentFlags().String("log-level", "info", "Log level: debug, info, warn, error")
+	_ = viper.BindPFlag("log_level", cmd.PersistentFlags().Lookup("log-level"))
 
 	// Sidecar connection.
 	serveCmd.Flags().String("sidecar-address", "localhost:50051", "Sidecar gRPC address (host:port)")
@@ -113,6 +124,24 @@ func init() {
 func wordSepNormalizeFunc(_ *pflag.FlagSet, name string) pflag.NormalizedName {
 	name = strings.ReplaceAll(name, "_", "-")
 	return pflag.NormalizedName(name)
+}
+
+// parseLogLevel converts a case-insensitive level name to a logging.Level. It
+// returns an error for unrecognized names so an invalid --log-level / env value
+// fails fast at startup.
+func parseLogLevel(s string) (logging.Level, error) {
+	switch strings.ToLower(strings.TrimSpace(s)) {
+	case "debug":
+		return logging.DebugLevel, nil
+	case "info":
+		return logging.InfoLevel, nil
+	case "warn":
+		return logging.WarnLevel, nil
+	case "error":
+		return logging.ErrorLevel, nil
+	default:
+		return 0, fmt.Errorf("invalid log level: %q (want debug, info, warn, or error)", s)
+	}
 }
 
 func main() {
