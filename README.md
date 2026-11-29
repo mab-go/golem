@@ -168,7 +168,7 @@ anything.
 
 ### Building
 
-- **Go** 1.26.1 or later
+- **Go** 1.26.11 or later
 - **Node.js** (for the Mineflayer sidecar)
 - **protoc** (only if modifying `proto/minecraft.proto`)
 
