@@ -26,3 +26,6 @@ sidecar/coverage/
 
 # Agent persistent memory (seeded on first run)
 /memory/
+
+# Claude Code worktrees
+/.claude/worktrees/
