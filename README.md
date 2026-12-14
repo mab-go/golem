@@ -398,6 +398,7 @@ make test     # run tests with -race
 make lint     # golangci-lint
 make fmt      # goimports (Go) + Prettier (sidecar; see sidecar/.prettierrc)
 make cyclo    # cyclomatic complexity (threshold: 10)
+make vuln     # govulncheck on go.mod's Go version
 make proto    # regenerate Go + TypeScript from proto/minecraft.proto
 make help     # full target list
 ```

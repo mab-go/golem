@@ -16,6 +16,8 @@ GOLANGCI_LINT_VERSION ?= v2.11.3
 GOIMPORTS_VERSION ?= v0.38.0
 # Pinned gocyclo (github.com/fzipp/gocyclo); bump for `make cyclo` reproducibility.
 GOCYCLO_VERSION ?= v0.6.0
+# Pinned govulncheck (golang.org/x/vuln); bump for new vulndb features, not for new advisories (fetched live).
+GOVULNCHECK_VERSION ?= v1.10.0
 # Pinned protoc Go plugins for reproducible proto generation.
 PROTOC_GEN_GO_VERSION      ?= v1.36.6
 PROTOC_GEN_GO_GRPC_VERSION ?= v1.5.1
@@ -43,7 +45,7 @@ OPEN ?= $(shell command -v xdg-open 2>/dev/null || echo "open")
         proto proto\:go proto\:ts \
         build build\:go build\:sidecar build\:tui install run \
         test test\:cover test\:sidecar \
-        lint lint\:fix fmt vet cyclo \
+        lint lint\:fix fmt vet cyclo vuln \
         mod\:tidy mod\:verify \
         clean clean\:cache clean\:all \
         docs docs\:check \
@@ -195,6 +197,11 @@ vet: ## Run go vet
 cyclo: ## Run gocyclo; run 'make setup' first
 	@test -x $(GOCYCLO) || (echo "Run 'make setup' to install gocyclo" && exit 1)
 	$(GOCYCLO) -over 10 .
+
+vuln: ## Scan dependencies and the Go standard library for known vulnerabilities (govulncheck)
+	@# Scan on go.mod's Go, not the local one: a newer local Go's standard library may already
+	@# carry fixes that CI and the Docker image (both built on go.mod's Go) lack, and report clean.
+	GOTOOLCHAIN=$(TOOLCHAIN_FOR_TOOLS) go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
 #------------------------------------------------------------------------------
 # Module
