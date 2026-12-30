@@ -24,8 +24,11 @@ services:
     build:
       context: ./sidecar
       dockerfile: Dockerfile
+    # The sidecar's gRPC port has no authentication, so publish it only to
+    # this machine, for an agent run outside Compose. The golem service
+    # reaches the sidecar over the Compose network instead.
     ports:
-      - "50051:50051"
+      - "127.0.0.1:50051:50051"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
